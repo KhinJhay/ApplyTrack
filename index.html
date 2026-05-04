@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+    <title>ApplyTrack — Own Your Job Hunt</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="tb-logo">
+    <svg viewBox="0 0 28 28" fill="none">
+      <rect width="28" height="28" rx="6" fill="#4361ee" opacity="0.15"/>
+      <rect x="4" y="8" width="8" height="8" rx="2" fill="#4361ee"/>
+      <rect x="16" y="8" width="8" height="8" rx="2" fill="#4cc9f0" opacity="0.6"/>
+      <rect x="4" y="18" width="8" height="6" rx="2" fill="#4361ee" opacity="0.4"/>
+      <rect x="16" y="18" width="8" height="6" rx="2" fill="#06ffa5" opacity="0.6"/>
+    </svg>
+    Apply<span>Track</span>
+  </div>
+  <div class="tb-right">
+    <button class="tb-btn" onclick="openSettings()">⚙ Settings</button>
+    <button class="tb-btn primary" onclick="openAddModal()">+ Add Application</button>
+    <a href="https://www.linkedin.com/in/" target="_blank" class="connect-btn">Connect With Me</a>
+  </div>
+</div>
+
+<!-- STATS STRIP -->
+<div class="stats-strip" id="statsStrip">
+  <div class="stat-chip"><div class="stat-chip-dot" style="background:#4cc9f0"></div><div class="stat-chip-label">TOTAL</div><div class="stat-chip-val" id="statTotal">0</div></div>
+  <div class="divider"></div>
+  <div class="stat-chip"><div class="stat-chip-dot" style="background:#06ffa5"></div><div class="stat-chip-label">INTERVIEWS</div><div class="stat-chip-val" id="statInterview">0</div></div>
+  <div class="divider"></div>
+  <div class="stat-chip"><div class="stat-chip-dot" style="background:#ffd32a"></div><div class="stat-chip-label">OFFERS</div><div class="stat-chip-val" id="statOffer">0</div></div>
+  <div class="divider"></div>
+  <div class="stat-chip"><div class="stat-chip-dot" style="background:#ff4757"></div><div class="stat-chip-label">RESPONSE RATE</div><div class="stat-chip-val" id="statRate">—</div></div>
+  <div class="divider"></div>
+  <div class="stat-chip"><div class="stat-chip-dot" style="background:#ff4757"></div><div class="stat-chip-label">👻 GHOST RATE</div><div class="stat-chip-val ghost-rate" id="statGhost">—</div></div>
+</div>
+
+<!-- BOARD -->
+<div class="board-wrap" id="board"></div>
+
+<!-- ADD MODAL -->
+<div class="modal-bg" id="addModal">
+  <div class="modal">
+    <div class="modal-title">
+      New Application
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="form-row"><div class="field"><label>Company</label><input id="f-company" placeholder="e.g. Stripe" /></div><div class="field"><label>Role</label><input id="f-role" placeholder="e.g. Frontend Engineer" /></div></div>
+    <div class="form-row"><div class="field"><label>Location</label><input id="f-location" placeholder="Remote / NYC / London" /></div><div class="field"><label>Date Applied</label><input id="f-date" type="date"/></div></div>
+    <div class="form-row"><div class="field"><label>Status</label><select id="f-status"><option value="applied">Applied</option><option value="interview">Interview</option><option value="offer">Offer</option><option value="rejected">Rejected</option></select></div><div class="field"><label>Priority</label><select id="f-priority"><option value="low">🟢 Low</option><option value="med">🟡 Medium</option><option value="high">🔴 High</option></select></div></div>
+    <div class="form-row full"><div class="field"><label>Job Board / Source</label><input id="f-source" placeholder="LinkedIn, Referral, Company site..." /></div></div>
+    <div class="form-row full"><div class="field"><label>Notes</label><textarea id="f-notes" placeholder="Salary range, key contacts, interview format..."></textarea></div></div>
+    <div class="modal-actions">
+      <button class="tb-btn" onclick="closeModal()">Cancel</button>
+      <button class="tb-btn primary" onclick="saveJob()">Add to Board</button>
+    </div>
+  </div>
+</div>
+
+<!-- SETTINGS -->
+<div class="settings-panel" id="settingsPanel">
+  <div class="sp-title">Settings <button class="sp-close" onclick="closeSettings()">✕</button></div>
+  <div class="sp-section">
+    <div class="sp-section-title">Appearance</div>
+    <div class="sp-row"><div><div class="sp-label">Light Mode</div><div class="sp-sub">Switch to light background</div></div><button class="toggle" id="themeToggle" onclick="toggleTheme()"></button></div>
+    <div class="sp-row"><div><div class="sp-label">Compact Cards</div><div class="sp-sub">Smaller card size</div></div><button class="toggle" id="compactToggle" onclick="this.classList.toggle('on')"></button></div>
+  </div>
+  <div class="sp-section">
+    <div class="sp-section-title">Columns</div>
+    <div class="sp-row"><div><div class="sp-label">Show Rejected</div><div class="sp-sub">Display rejected column</div></div><button class="toggle on" id="rejectToggle" onclick="toggleReject(this)"></button></div>
+    <div class="sp-row"><div><div class="sp-label">Show Ghost Rate</div><div class="sp-sub">Track ghosted applications</div></div><button class="toggle on" id="ghostToggle" onclick="this.classList.toggle('on')"></button></div>
+  </div>
+  <div class="sp-section">
+    <div class="sp-section-title">Data</div>
+    <div class="sp-row"><div><div class="sp-label">Date Format</div></div><select class="sp-select" id="dateFmt"><option value="short">Jan 5</option><option value="numeric">01/05/24</option><option value="full">January 5, 2024</option></select></div>
+    <div class="sp-row" style="padding-top:16px"><button class="tb-btn" style="width:100%;padding:10px;font-size:13px" onclick="clearAll()">🗑 Clear All Data</button></div>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="script.js"></script>
+</body>
+</html>
